@@ -1,0 +1,48 @@
+node_modules
+dist
+dist-server
+.vercel
+trailer/out
+.DS_Store
+*.log
+
+# Owner-specific config and agent notes (see .env.example, AGENTS.md)
+*.local
+AGENTS.local.md
+.agents/settings.local.json
+.agents/scheduled_tasks.lock
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local configuration
+.aws/
+.codex/
+.openidea/
+.idea/
+.vscode/
+
+# Private keys
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Local files
+*.local
+AGENTS.local.md
+
+# Build
+node_modules/
+dist/
+dist-server/
+.vercel/
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db

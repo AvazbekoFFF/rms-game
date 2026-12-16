@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="format-detection" content="telephone=no" />
+    <!-- Painted before the CSS bundle arrives, so a home-screen launch never flashes white. -->
+    <style>html{background:#fde7cf}</style>
+    <title>RMS Gas Team</title>
+    <meta name="description" content="A chaotic multiplayer raft racing game powered by teamwork, friendship and gas." />
+    <meta name="application-name" content="RMS Gas Team" />
+    <meta name="theme-color" content="#5fbdf3" />
+    <link vite-ignore rel="canonical" href="/" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="RMS Gas Team" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RMS Gas Team" />
+    <meta property="og:title" content="RMS Gas Team" />
+    <meta property="og:description" content="A chaotic multiplayer raft racing game powered by teamwork, friendship and gas." />
+    <meta vite-ignore property="og:url" content="/" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RMS Gas Team — hippos racing down a river" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RMS Gas Team" />
+    <meta name="twitter:description" content="A chaotic multiplayer raft racing game powered by teamwork, friendship and gas." />
+    <meta name="twitter:image" content="/og.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "/#website",
+            "name": "RMS Gas Team",
+            "url": "/"
+          },
+          {
+            "@type": "VideoGame",
+            "@id": "/#game",
+            "name": "RMS Gas Team",
+            "url": "/",
+            "image": "/og.jpg",
+            "description": "A chaotic multiplayer raft racing game powered by teamwork, friendship and gas.",
+            "genre": ["Party", "Co-op", "Racing", "Physics"],
+            "gamePlatform": ["Web browser", "Android", "iOS", "Windows", "macOS", "Linux"],
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "playMode": ["SinglePlayer", "CoOp", "MultiPlayer"],
+            "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 16 },
+            "inLanguage": "en",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "author": { "@type": "Person", "name": "Pratik Pakhale" },
+            "license": "https://opensource.org/licenses/MIT",
+            "sameAs": ["https://github.com/pratikpakhale/toot-together"]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- For screen readers and search engines; the canvas is the page everyone sees. -->
+    <header class="sr-only">
+      <h1>RMS Gas Team</h1>
+      <p>Choose Play to join a private room with a code or create a room and invite friends. Steer one raft together on any of eight rivers.</p>
+    </header>
+    <div id="root"></div>
+    <noscript>RMS Gas Team needs JavaScript to run.</noscript>
+    <script type="module" src="/src/client/main.tsx"></script>
+  </body>
+</html>
