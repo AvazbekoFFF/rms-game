@@ -1,3 +1,4 @@
+import { RIVER_WIDTH_SCALE } from './constants'
 import { clamp, lerp, rightOffset, smoothstep } from './math'
 
 type EdgeKind = 'wall' | 'spikes' | 'open'
@@ -169,7 +170,7 @@ export function bakeCourse(def: CourseDef): BakedCourse {
     out.z[i] = z
     out.hx[i] = Math.cos(heading)
     out.hz[i] = Math.sin(heading)
-    out.hw[i] = w / 2
+    out.hw[i] = (w * RIVER_WIDTH_SCALE) / 2
     out.flow[i] = f
     out.ice[i] = piece.ice ? 1 : 0
     out.slope[i] = slope
@@ -223,7 +224,8 @@ export function bakeCourse(def: CourseDef): BakedCourse {
       const itemS = pieceStartS + clamp(item.at, 0, piece.len)
       const idx = clamp(startIndex + Math.round((itemS - pieceStartS) / ds), 0, i - 1)
       out.items.push({
-        def: item,
+        // Move lanes with the banks, keeping radii, arm lengths and timing in world units.
+        def: 'd' in item && item.d !== undefined ? { ...item, d: item.d * RIVER_WIDTH_SCALE } : item,
         index: idx,
         s: out.s[idx],
         x: out.x[idx],

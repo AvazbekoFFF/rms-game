@@ -3,7 +3,7 @@ import { aimFromStick, walkFromTurn } from '../src/client/game/input'
 import { botInput } from '../src/sim/bot'
 import { DT, HIPPO_GAP, RAFT_RADIUS, RESPAWN_AHEAD_OF_CHECKPOINT } from '../src/sim/constants'
 import { COURSE_LIST, getCourse } from '../src/sim/courses'
-import { angleDiff } from '../src/sim/math'
+import { angleDiff, rightOffset } from '../src/sim/math'
 import {
   collideItem,
   fieldAt,
@@ -65,6 +65,19 @@ describe.each(COURSE_LIST.map((def) => [def.name, def.id] as const))('course %s'
 })
 
 describe('sim', () => {
+  it.each([-1, 1])('stops the hull at the starting bank on side %i', (side) => {
+    const sim = new Sim(course, 1)
+    sim.addPlayer(1, 'A', 0)
+    sim.phase = 'racing'
+    const raft = sim.rafts[0]
+    const i = raft.index
+    raft.x = course.x[i] - course.hz[i] * side * course.hw[i]
+    raft.z = course.z[i] + course.hx[i] * side * course.hw[i]
+    sim.step()
+    const d = rightOffset(raft.x - course.x[i], raft.z - course.z[i], course.hx[i], course.hz[i])
+    expect(side * d + RAFT_RADIUS).toBeCloseTo(course.hw[i])
+  })
+
   it('spikes kill and the raft respawns at the last checkpoint', () => {
     const sim = new Sim(course, 1)
     sim.addPlayer(1, 'A', 0)
@@ -176,7 +189,7 @@ describe('walking around the rim', () => {
       for (let j = i + 1; j < list.length; j++) expect(Math.abs(angleDiff(list[i].rim, list[j].rim))).toBeGreaterThanOrEqual(HIPPO_GAP - 1e-6)
   }
 
-  it.each([2, 3, 4])('with a crew of %i, one held key walks each hippo to the edge of its own slice and no further', (crew) => {
+  it.each([2, 3, 4, 5])('with a crew of %i, one held key walks each hippo to the edge of its own slice and no further', (crew) => {
     const { sim } = raftWithCrew(crew)
     const ids = Array.from({ length: crew }, (_, i) => i + 1)
     const ords = ids.map((id) => sim.players.get(id)!.ord)

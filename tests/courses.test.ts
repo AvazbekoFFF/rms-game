@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { sloppyBot } from '../src/sim/bot'
-import { DT, RAFT_RADIUS, RESPAWN_AHEAD_OF_CHECKPOINT, SPIKE_REACH } from '../src/sim/constants'
+import { DT, RAFT_RADIUS, RESPAWN_AHEAD_OF_CHECKPOINT, RIVER_WIDTH_SCALE, SPIKE_REACH } from '../src/sim/constants'
 import { COURSE_LIST, getCourse } from '../src/sim/courses'
 import { createRng, rightOffset } from '../src/sim/math'
 import { fieldSpan, type KillCause } from '../src/sim/obstacles'
 import { Sim } from '../src/sim/sim'
-import { type BakedCourse, EDGE_CODE, nearestSampleAt } from '../src/sim/track'
+import { type BakedCourse, bakeCourse, EDGE_CODE, nearestSampleAt } from '../src/sim/track'
 
 /**
  * Fuzzed playthroughs: crews of autopilots made sloppy the way people are (late to react, shaky aim, tooting
@@ -25,6 +25,23 @@ function explained(c: BakedCourse, cause: KillCause, x: number, z: number, s: nu
   return c.items.some((item) => item.def.kind === cause && Math.hypot(x - item.x, z - item.z) < item.hw + 10)
 }
 
+it('widens the channel and shifts obstacle lanes once without resizing the obstacles', () => {
+  const rock = { kind: 'rock', at: 10, d: -2, r: 1.3 } as const
+  const def = {
+    ...COURSE_LIST[0],
+    pieces: [
+      { len: 20, width: 10, items: [rock] },
+      { len: 20, width: 8 },
+    ],
+  }
+  const c = bakeCourse(def)
+  expect(c.hw[0]).toBeCloseTo(5 * RIVER_WIDTH_SCALE)
+  expect(c.hw[c.count - 1]).toBeCloseTo(4 * RIVER_WIDTH_SCALE)
+  expect(c.items[0].hw).toBe(c.hw[c.items[0].index])
+  expect(c.items[0].def).toEqual({ ...rock, d: -2 * RIVER_WIDTH_SCALE })
+  expect(bakeCourse(c.def).items).toEqual(c.items)
+})
+
 describe.each(COURSE_LIST.map((def) => [def.name, def.id] as const))('course %s', (_name, id) => {
   const c = getCourse(id)
 
@@ -41,7 +58,7 @@ describe.each(COURSE_LIST.map((def) => [def.name, def.id] as const))('course %s'
     }
   })
 
-  const runs = [1, 2, 3, 4].flatMap((crew) => [1, 2].map((seed) => [crew, seed] as const))
+  const runs = [1, 2, 3, 4, 5].flatMap((crew) => [1, 2].map((seed) => [crew, seed] as const))
   it.each(runs)('a sloppy crew of %i (seed %i) finishes, and every death has its hazard right there', (crew, seed) => {
     const rng = createRng(seed * 977 + crew * 131 + id.length)
     const sim = new Sim(c, seed)

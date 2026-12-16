@@ -1,4 +1,4 @@
-import { BUMPER_MIN_SPEED, BUMPER_RESTITUTION, RAFT_RADIUS } from './constants'
+import { BUMPER_MIN_SPEED, BUMPER_RESTITUTION, RAFT_RADIUS, RIVER_WIDTH_SCALE } from './constants'
 import { clamp, rightOffset, smoothstep, TAU } from './math'
 import type { BakedItem, ItemDef } from './track'
 
@@ -86,6 +86,9 @@ export const flameLength = (d: Def<'flame'>, hw: number) => d.len ?? 2 * hw
 
 /** Which way the water turns round a whirlpool (sign) and how hard, m/s² near its drain. */
 export const whirlpoolSwirl = (d: Def<'whirlpool'>) => d.swirl ?? 5
+
+/** Spread the two halves with the river, keeping spike size and sweep timing intact. */
+export const fenceOpening = (d: Def<'fence'>) => (d.gap ?? ITEM_SIZES.fenceGap) * RIVER_WIDTH_SCALE
 
 export const fenceGapCentre = (d: Def<'fence'>, t: number) => (d.d ?? 0) + d.amp * Math.sin((TAU * t) / d.period + (d.phase ?? 0) * TAU)
 
@@ -395,7 +398,7 @@ export function collideItem(item: BakedItem, t: number, px: number, pz: number, 
     }
     case 'fence': {
       const c = fenceGapCentre(def, t)
-      const half = (def.gap ?? ITEM_SIZES.fenceGap) / 2
+      const half = fenceOpening(def) / 2
       const far = item.hw + 3
       const log = ITEM_SIZES.fenceLog
       const kr = r + SPIKE_HIT

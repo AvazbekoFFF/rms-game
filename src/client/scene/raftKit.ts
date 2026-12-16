@@ -1,13 +1,13 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-import { FLOAT_CAPACITY } from '../../sim/constants'
+import { FLOAT_CAPACITY, SEAT_RADIUS } from '../../sim/constants'
 import { SEAT_COLORS } from '../game/frame'
 import { PALETTE, soft, softGradient } from './materials'
 import { merge, paint, smoothstep, tint } from './sculpt'
 
 const TUBE_R = 1.52
-/** Where the crew stands: distance from the centre, floor height and hippo size, chosen so four fit without their heads meeting. */
-export const SEAT_R = 1.22
+/** Where the crew stands: distance from the centre, floor height and hippo size, independent of crew size. */
+export const SEAT_R = SEAT_RADIUS
 export const SEAT_Y = 0.14
 export const HIPPO_SCALE = 0.86
 const TUBE_THICK = 0.34

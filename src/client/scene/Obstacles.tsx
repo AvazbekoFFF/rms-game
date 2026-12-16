@@ -7,6 +7,7 @@ import {
   crusherOpen,
   crusherWarning,
   fenceGapCentre,
+  fenceOpening,
   flameLength,
   flameState,
   gateState,
@@ -1014,7 +1015,7 @@ function tintMerge(parts: [THREE.BufferGeometry, string][]) {
 }
 
 function Fence({ def, hw }: { def: Def<'fence'>; hw: number }) {
-  const gap = def.gap ?? ITEM_SIZES.fenceGap
+  const gap = fenceOpening(def)
   // Just long enough to reach into the bank with the gap at its furthest; the rest slides under the shelf.
   const logLen = hw + def.amp + Math.abs(def.d ?? 0) - gap / 2 + 1
   const left = useRef<THREE.Group>(null)

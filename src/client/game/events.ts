@@ -1,3 +1,4 @@
+import { RAFT_SIZE_SCALE } from '../../sim/constants'
 import type { KillCause } from '../../sim/obstacles'
 import { pointAt } from '../../sim/track'
 import { RAFT_RESULT, type SimEvent } from '../../sim/types'
@@ -10,6 +11,8 @@ import { useApp } from '../state/store'
 import { formatTime, ordinal } from '../ui/format'
 import { EARSHOT, frame, isRace, modeOf, myRaft, seatColor, TEAMS } from './frame'
 import { netSummary } from './session'
+
+const BURST_OFFSET = 1.75 * RAFT_SIZE_SCALE
 
 const DEATH_LINES: Record<KillCause, [string, string]> = {
   spikes: ['POPPED!', 'Spikes are pointy. Who knew?'],
@@ -111,7 +114,7 @@ export function handleEvent(e: SimEvent, menu: boolean) {
       frame.deathCause[e.raft] = e.cause
       if (r && e.cause === 'fall') {
         if (loud) audio.fallWhistle()
-        fx.splash(r.x, r.y, r.z, 0.6)
+        fx.splash(r.x, r.y, r.z, 0.6, RAFT_SIZE_SCALE)
       } else if (r && e.cause === 'whirlpool') {
         // The raft goes down the drain whole; RaftView plays it out.
         if (loud) audio.slurp()
@@ -151,7 +154,7 @@ export function handleEvent(e: SimEvent, menu: boolean) {
         flash()
         audio.respawn()
       }
-      if (r) fx.ring(r.x, r.y, r.z, 3, '#ffffff', 0.8)
+      if (r) fx.ring(r.x, r.y, r.z, 3 * RAFT_SIZE_SCALE, '#ffffff', 0.8)
       break
     }
     case 'checkpoint': {
@@ -285,7 +288,7 @@ export function handleEvent(e: SimEvent, menu: boolean) {
       const r = v?.rafts[e.raft]
       if (audible(e.raft)) audio.boing()
       if (own(e.raft)) shake(0.35)
-      if (r) fx.ring(r.x, r.y, r.z, 2.5, '#ff9ec2', 0.6)
+      if (r) fx.ring(r.x, r.y, r.z, 2.5 * RAFT_SIZE_SCALE, '#ff9ec2', 0.6)
       break
     }
     case 'boost':
@@ -298,7 +301,7 @@ export function handleEvent(e: SimEvent, menu: boolean) {
         const a = r.a + p.rim
         const ox = Math.cos(a)
         const oz = Math.sin(a)
-        fx.burst(r.x + ox * 1.75, r.y + 0.75, r.z + oz * 1.75, ox, oz, seatColor(p.seat))
+        fx.burst(r.x + ox * BURST_OFFSET, r.y + 0.75, r.z + oz * BURST_OFFSET, ox, oz, seatColor(p.seat))
         if (audible(p.raft)) audio.burst(p.seat, p.seat % 2 ? 0.3 : -0.3)
       }
       if (isLocal(e.id)) shake(0.25)

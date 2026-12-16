@@ -1,5 +1,6 @@
 import type { RefObject } from 'react'
 import type * as THREE from 'three'
+import { RAFT_SIZE_SCALE } from '../../sim/constants'
 import { TEAMS } from '../game/frame'
 import { PALETTE, soft } from './materials'
 import { hullKit, sliceMats, TUBE_Y, vinyl } from './raftKit'
@@ -16,7 +17,7 @@ interface HullParts {
 /** The inflatable itself, with no game state: the race view drives the parts it is handed. */
 export function RaftHull({ index, parts }: { index: number; parts: HullParts }) {
   return (
-    <>
+    <group scale={[RAFT_SIZE_SCALE, 1, RAFT_SIZE_SCALE]}>
       <mesh geometry={hullKit.floor} position={[0, 0.07, 0]} material={hullKit.floorMat} />
       <mesh geometry={hullKit.tube} position={[0, TUBE_Y, 0]} material={vinyl(PALETTE.raftRing)} />
       <mesh geometry={hullKit.seams} material={soft('#e8c9a4', { vertexColors: true, rim: 0 })} />
@@ -43,6 +44,6 @@ export function RaftHull({ index, parts }: { index: number; parts: HullParts }) 
         <mesh geometry={hullKit.pole} position={[0, 1.15, 0]} material={soft('#ffffff', { vertexColors: true, gloss: 0.5 })} />
         <mesh ref={parts.flag} geometry={hullKit.pennant} position={[0, 1.65, 0]} material={vinyl(TEAMS[index].color)} />
       </group>
-    </>
+    </group>
   )
 }

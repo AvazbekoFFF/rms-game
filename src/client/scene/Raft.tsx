@@ -1,7 +1,7 @@
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { FLOAT_CAPACITY, MAX_RAFTS } from '../../sim/constants'
+import { FLOAT_CAPACITY, MAX_RAFTS, RAFT_SIZE_SCALE } from '../../sim/constants'
 import { ITEM_SIZES, whirlpoolSwirl } from '../../sim/obstacles'
 import { rimSector } from '../../sim/sectors'
 import { type BakedCourse, type BakedItem, pointAt } from '../../sim/track'
@@ -19,6 +19,8 @@ import { RaftHull } from './RaftHull'
 import { HIPPO_SCALE, hullKit, SEAT_R, SEAT_Y, SLICE_GAP, vinyl } from './raftKit'
 import { BlobShadow } from './shadow'
 
+const WAKE_OFFSET = 1.2 * RAFT_SIZE_SCALE
+const ARROW_OFFSET = 2.45 * RAFT_SIZE_SCALE
 const BUTT_R = SEAT_R + 0.66 * HIPPO_SCALE
 const PUFF_RATE = 30
 const BUFF_ICON: (IconName | null)[] = [null, 'beans', 'chili', 'prune']
@@ -206,7 +208,7 @@ function RaftView({ course, index }: { course: BakedCourse; index: number }) {
       if (r.stT >= SINK && !st.slurped) {
         st.slurped = true
         fx.bubbles(sucked.x, r.y, sucked.z, 16)
-        fx.ring(sucked.x, r.y, sucked.z, 2.5, '#ffffff', 0.6)
+        fx.ring(sucked.x, r.y, sucked.z, 2.5 * RAFT_SIZE_SCALE, '#ffffff', 0.6)
       }
       if (r.stT >= BURP_AT && !st.burped) {
         st.burped = true
@@ -254,7 +256,7 @@ function RaftView({ course, index }: { course: BakedCourse; index: number }) {
     st.wake -= dt
     if (r.st === RAFT_STATE.float && speed > 1.2 && st.wake <= 0) {
       st.wake = THREE.MathUtils.clamp(0.5 - speed * 0.04, 0.14, 0.4)
-      fx.ring(r.x - (r.vx / speed) * 1.2, r.y, r.z - (r.vz / speed) * 1.2, 2.2, '#ffffff', 1.2)
+      fx.ring(r.x - (r.vx / speed) * WAKE_OFFSET, r.y, r.z - (r.vz / speed) * WAKE_OFFSET, 2.2 * RAFT_SIZE_SCALE, '#ffffff', 1.2)
     }
     if (onCamera) audio.setWater(Math.min(1, speed / 9 + (course.slope[r.i] > 0.05 ? 0.6 : 0)))
 
@@ -393,7 +395,7 @@ function RaftView({ course, index }: { course: BakedCourse; index: number }) {
         arrow.visible = local
         if (local) {
           const push = alpha + Math.PI
-          arrow.position.set(r.x + Math.cos(push) * 2.45, r.y + 0.08, r.z + Math.sin(push) * 2.45)
+          arrow.position.set(r.x + Math.cos(push) * ARROW_OFFSET, r.y + 0.08, r.z + Math.sin(push) * ARROW_OFFSET)
           arrow.rotation.y = -push - Math.PI / 2
           const pulse = farting ? 1.15 + Math.sin(t * 25) * 0.08 : 1
           arrow.scale.setScalar(pulse)
@@ -438,7 +440,7 @@ function RaftView({ course, index }: { course: BakedCourse; index: number }) {
         </group>
       </group>
       <group ref={shadow}>
-        <BlobShadow size={4.6} opacity={0.32} />
+        <BlobShadow size={4.6 * RAFT_SIZE_SCALE} opacity={0.32} />
       </group>
       {SEAT_COLORS.map((_, seat) => (
         <group

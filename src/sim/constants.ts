@@ -7,7 +7,11 @@ export const CREW_SIZE = 4
 /** Rafts racing down one river. One raft is co-op. */
 export const MAX_RAFTS = 4
 
-export const RAFT_RADIUS = 1.55
+// Horizontal scale only. Keep authored course widths and hull meshes in their original units.
+export const RAFT_SIZE_SCALE = 1.15
+export const RIVER_WIDTH_SCALE = 1.2
+export const RAFT_RADIUS = 1.55 * RAFT_SIZE_SCALE
+export const SEAT_RADIUS = 1.22 * RAFT_SIZE_SCALE
 
 export const WALK_SPEED = 4.6
 export const HIPPO_GAP = 0.6

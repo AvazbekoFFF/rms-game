@@ -1,6 +1,7 @@
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
+import { RAFT_SIZE_SCALE } from '../../sim/constants'
 import { PALETTE, soft } from './materials'
 import { blob, lumps, paint, smoothstep } from './sculpt'
 
@@ -218,16 +219,16 @@ export const fx = {
         floorY: y,
       })
     }
-    fx.splash(x, y, z, 1.4)
+    fx.splash(x, y, z, 1.4, RAFT_SIZE_SCALE)
   },
-  splash(x: number, y: number, z: number, amount = 1) {
+  splash(x: number, y: number, z: number, amount = 1, scale = 1) {
     for (let k = 0; k < 20 * amount; k++) {
       const a = Math.random() * Math.PI * 2
       const sp = rand(1.5, 4.5) * amount
       spawn(bits, {
-        x: x + Math.cos(a) * 0.6,
+        x: x + Math.cos(a) * 0.6 * scale,
         y: y + 0.1,
-        z: z + Math.sin(a) * 0.6,
+        z: z + Math.sin(a) * 0.6 * scale,
         vx: Math.cos(a) * sp,
         vy: rand(3, 7) * amount,
         vz: Math.sin(a) * sp,
@@ -238,7 +239,7 @@ export const fx = {
         spin: rand(-6, 6),
       })
     }
-    fx.ring(x, y, z, 3.4 * amount, '#ffffff', 0.7)
+    fx.ring(x, y, z, 3.4 * amount * scale, '#ffffff', 0.7)
   },
   confetti(x: number, y: number, z: number, count = 60) {
     for (let k = 0; k < count; k++) {
