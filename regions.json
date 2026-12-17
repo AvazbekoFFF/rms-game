@@ -1,4 +1,7 @@
 [
-  { "id": "IN", "name": "India", "url": "https://in.toottogether.fun" },
-  { "id": "US", "name": "US", "url": "https://us.toottogether.fun" }
+  {
+    "id": "KG",
+    "name": "Kyrgyzstan",
+    "url": "http://5.222.78.145"
+  }
 ]
